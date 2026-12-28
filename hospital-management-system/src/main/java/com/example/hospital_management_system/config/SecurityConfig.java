@@ -142,6 +142,7 @@ public class SecurityConfig {
                         JwtAuthenticationFilter.class
                 );
 
+
         return http.build();
     }
 

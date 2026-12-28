@@ -27,7 +27,12 @@ public class AuthService {
                 passwordEncoder.encode(rawPassword),
                 "DOCTOR"
         );
-        return userRepository.save(user);
+        User savedUser = userRepository.save(user);
+
+        System.out.println("Password matches: " +
+                passwordEncoder.matches(rawPassword, savedUser.getPassword()));
+
+        return savedUser;
 
     }
     public void updateRole(Long userId, String role) {
